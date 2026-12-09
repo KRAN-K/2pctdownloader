@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2% Downloader</title>
+<meta name="description" content="Download APKs and files shared by 2%.">
+<meta name="theme-color" content="#0f1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="icons/icon-192.png" alt="">2% Downloader</a>
+  <nav><a href="./" aria-current="page">Downloads</a><a href="generator.html">Generator</a></nav>
+</header>
+<main>
+  <h1>Downloads</h1>
+  <p class="sub">APKs and files shared by 2%. Tap Download, or enter a number below.</p>
+
+  <div class="note" id="platformNote" hidden></div>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search files…" aria-label="Search files">
+    <input type="text" class="num" id="num" inputmode="numeric" placeholder="Have a number? e.g. 1000" aria-label="Download number">
+    <button class="btn" id="go" type="button">Find</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="apk" aria-pressed="false">APK</button>
+    <button class="chip" data-f="other" aria-pressed="false">Other files</button>
+  </div>
+
+  <div class="grid" id="list" aria-live="polite"></div>
+  <p class="empty" id="empty" hidden></p>
+</main>
+<footer>Only install files from people you trust. Verify the SHA-256 if you want to be sure the file wasn't altered.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
