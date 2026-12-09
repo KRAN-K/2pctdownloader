@@ -21,7 +21,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Always build from the newest main, so uploads made seconds apart are all included.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -35,12 +38,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add meta.json catalog.json
-          git diff --cached --quiet || (git commit -m "Update catalog" && git push)
+          git diff --cached --quiet || (git commit -m "Update catalog" && git pull --rebase origin main && git push)
 
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html generator.html style.css app.js generator.js sw.js manifest.webmanifest icons files catalog.json _site/
+          cp -r index.html generator.html admin.html style.css app.js generator.js admin.js apkinfo.js sw.js manifest.webmanifest icons files catalog.json _site/
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

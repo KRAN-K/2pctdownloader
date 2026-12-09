@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · 2% Downloader</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="icons/icon-192.png" alt="">2% Downloader</a>
+  <nav><a href="./">Downloads</a><a href="generator.html">Generator</a><a href="admin.html" aria-current="page">Admin</a></nav>
+</header>
+<main>
+  <h1>Admin</h1>
+  <p class="sub">Only someone holding your GitHub access token can upload, edit or delete. Everyone else can only download.</p>
+
+  <section class="panel" id="loginBox">
+    <h2>Sign in</h2>
+    <p class="sub">Paste a GitHub <b>fine-grained token</b> for this repo with <i>Contents: Read and write</i>.
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one</a>
+      (pick only the 2pctdownloader repo). It stays on this device only.</p>
+    <div class="row">
+      <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token">
+      <button class="btn primary" id="login" type="button">Sign in</button>
+    </div>
+    <p class="sub" id="loginMsg"></p>
+  </section>
+
+  <div id="adminBox" hidden>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="sub" id="who" style="margin:0"></span>
+      <button class="btn" id="logout" type="button">Sign out</button>
+    </div>
+
+    <section class="panel">
+      <h2>1. Choose a file</h2>
+      <p class="sub">APKs are read on this device to fill in details automatically. Other files work too. Up to about 50 MB each.</p>
+      <div class="row"><input type="file" id="file" aria-label="File to upload"></div>
+      <div class="out" id="facts" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Explain it</h2>
+      <p class="sub">Whatever you write here is shown to everyone before they download. Facts from the APK (permissions, Android version) are added automatically and can't be faked by typing.</p>
+      <div class="row"><input type="text" id="title" placeholder="Name people will see" aria-label="Title"><input type="text" id="version" placeholder="Version (optional)" aria-label="Version" style="flex:0 1 160px"></div>
+      <div class="row"><input type="text" id="summary" placeholder="One-line summary" aria-label="Summary" maxlength="200"></div>
+      <div class="row"><textarea id="about" rows="6" style="flex:1 1 100%" placeholder="What is it, what does it do, who is it for? A few sentences." aria-label="About"></textarea></div>
+      <div class="row"><textarea id="features" rows="4" style="flex:1 1 100%" placeholder="Highlights, one per line" aria-label="Highlights"></textarea></div>
+      <div class="row"><textarea id="notes" rows="3" style="flex:1 1 100%" placeholder="Warnings or tips, one per line (e.g. Needs the Downloader app on Fire TV)" aria-label="Notes"></textarea></div>
+      <div class="row"><input type="text" id="aftv" inputmode="numeric" placeholder="Downloader code (optional, from the Generator)" aria-label="Downloader code"></div>
+      <div class="row">
+        <button class="btn" id="draft" type="button">Draft the explanation for me</button>
+        <button class="btn" id="aiBtn" type="button">Improve with Claude</button>
+      </div>
+      <details>
+        <summary>Claude API key (optional)</summary>
+        <p class="sub">With a key from console.anthropic.com, "Improve with Claude" rewrites your notes into a clear explanation. The key is kept on this device and sent only to Anthropic. Without one, the built-in drafter still works.</p>
+        <div class="row"><input type="password" id="aiKey" placeholder="sk-ant-…" autocomplete="off" aria-label="Claude API key"><button class="btn" id="saveKey" type="button">Save key</button></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>3. Publish</h2>
+      <div class="row"><button class="btn primary" id="publish" type="button">Upload and publish</button></div>
+      <div class="out" id="log" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>Manage uploaded files</h2>
+      <div id="manage" class="sub">Loading…</div>
+    </section>
+  </div>
+</main>
+<footer>Files in this repo are public. Don't upload anything private.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="apkinfo.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

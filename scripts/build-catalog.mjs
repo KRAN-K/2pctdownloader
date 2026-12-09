@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const filesDir = join(root, 'files');
+const detailsDir = join(root, 'details');
 const metaPath = join(root, 'meta.json');
 const catalogPath = join(root, 'catalog.json');
 
@@ -43,13 +44,26 @@ for (const name of names) {
   }
   m.added ??= today;
   const ext = extname(name).slice(1).toLowerCase();
-  const aftv = m.aftv ? String(m.aftv).replace(/\D/g, '') : '';
+  // Explanation written on the Admin page lives in details/<file>.json and wins over meta.json.
+  let d = {};
+  const dPath = join(detailsDir, name + '.json');
+  if (existsSync(dPath)) {
+    try { d = JSON.parse(readFileSync(dPath, 'utf8')); } catch (e) { console.warn('Bad JSON in', dPath); }
+  }
+  const aftv = String(d.aftv || m.aftv || '').replace(/\D/g, '');
   items.push({
     id: m.id,
     name,
-    title: m.title || name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' '),
-    description: m.description || '',
-    version: m.version || '',
+    title: d.title || m.title || name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' '),
+    description: d.summary || m.description || '',
+    version: d.version || m.version || '',
+    detail: (d.about || d.features?.length || d.notes?.length || d.apk) ? {
+      about: d.about || '',
+      features: d.features || [],
+      notes: d.notes || [],
+      apk: d.apk || null,
+      updated: d.updated || '',
+    } : null,
     aftv,
     ext,
     size: st.size,

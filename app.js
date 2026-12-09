@@ -60,7 +60,45 @@
     return el('article', { class: 'card', id: 'f' + it.id },
       el('h2', { text: it.title }), meta,
       it.description && el('p', { class: 'desc', text: it.description }),
+      explain(it),
       codes, el('div', { class: 'actions' }, a, share), hash);
+  }
+
+  const LEVEL = { high: 'Sensitive', med: 'Device access', low: 'Routine' };
+
+  function explain(it) {
+    const d = it.detail;
+    if (!d) return null;
+    const body = el('div', { class: 'explain' });
+    if (d.about) for (const para of d.about.split(/\n\s*\n/)) body.append(el('p', { text: para.trim() }));
+    if (d.features && d.features.length) {
+      body.append(el('h3', { text: 'Highlights' }), el('ul', {}, ...d.features.map((f) => el('li', { text: f }))));
+    }
+    if (d.notes && d.notes.length) {
+      body.append(el('h3', { text: 'Good to know' }), el('ul', {}, ...d.notes.map((f) => el('li', { text: f }))));
+    }
+    const a = d.apk;
+    if (a) {
+      const rows = [];
+      if (a.package) rows.push(['App ID', a.package]);
+      if (a.versionName) rows.push(['Version', a.versionName + (a.versionCode ? ' (build ' + a.versionCode + ')' : '')]);
+      if (a.minAndroid) rows.push(['Needs', a.minAndroid + ' or newer']);
+      rows.push(['Made for', a.isTv ? 'Android TV / Fire TV' : 'Phones and tablets']);
+      if (a.abis && a.abis.length) rows.push(['CPU types', a.abis.join(', ')]);
+      body.append(el('h3', { text: 'App details' }),
+        el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })])));
+      const perms = a.permissions || [];
+      body.append(el('h3', { text: 'What it can access (' + perms.length + ')' }));
+      if (!perms.length) body.append(el('p', { text: 'It asks for no special permissions.' }));
+      else body.append(el('ul', { class: 'perms' }, ...perms.map((p) =>
+        el('li', {}, el('span', { class: 'lvl ' + p.level, text: LEVEL[p.level] || 'Routine' }), document.createTextNode(' ' + p.label)))));
+      body.append(el('p', { class: 'hash', text: 'Read directly from the APK file, so this list is what the app really requests.' }));
+    }
+    const how = /\.apk$/i.test(it.name)
+      ? 'To install: download it, open it, and allow installs from this source if Android asks. On Fire TV or Android TV, use the Downloader app and enter the code above.'
+      : 'Download it and open it with an app that supports this file type.';
+    body.append(el('p', { class: 'hash', text: how }));
+    return el('details', { class: 'what' }, el('summary', { text: 'What is this?' }), body);
   }
 
   function render(highlightId) {

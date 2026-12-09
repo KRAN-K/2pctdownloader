@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">2% Downloader</string>
+    <!-- The website the app shows. Change this if you move the site (for example to 2pct.app). -->
+    <string name="start_url">https://kran-k.github.io/2pctdownloader/</string>
+</resources>
