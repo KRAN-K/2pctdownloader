@@ -81,6 +81,7 @@
   // ---------- explanation builder ----------
   const safeName = (n) => n.replace(/[^\p{L}\p{N} ._()-]/gu, '_').replace(/^\.+/, '_');
   const fmtSize = (n) => (n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : (n / 1048576).toFixed(1) + ' MB');
+  const lowerFirst = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
   const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
   function describeFacts(a) {
@@ -100,8 +101,8 @@
     let s = `${title} is an Android app${a.package ? ' (' + a.package + ')' : ''}. It is built for ${device}`;
     if (a.minAndroid) s += ` and needs ${a.minAndroid} or newer`;
     s += '.';
-    if (high.length) s += ` It asks for sensitive access: ${high.map((p) => p.label.toLowerCase()).join('; ')}.`;
-    else if (med.length) s += ` It asks for some access to your device: ${med.map((p) => p.label.toLowerCase()).join('; ')}.`;
+    if (high.length) s += ` It asks for sensitive access: ${high.map((p) => lowerFirst(p.label)).join('; ')}.`;
+    else if (med.length) s += ` It asks for some access to your device: ${med.map((p) => lowerFirst(p.label)).join('; ')}.`;
     else s += ' It only asks for routine permissions.';
     return s;
   }
