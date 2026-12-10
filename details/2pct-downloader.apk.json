@@ -1,0 +1,61 @@
+{
+  "title": "2% Downloader (Android app)",
+  "version": "1.0.2",
+  "summary": "The Android app for this site: browse and download files, and install APKs in a couple of taps.",
+  "about": "This is the app version of the site you are on. It shows the same list of files, downloads them with Android's normal download manager, and offers to install APKs when they finish.\n\nUploading is only possible for the site owner, who signs in with a private GitHub token on the Admin page. Everyone else can only browse and download.",
+  "features": [
+    "Same files and explanations as the website",
+    "Downloads go to your Downloads folder with a notification",
+    "Offers to install downloaded APKs",
+    "Links to other websites open in your normal browser"
+  ],
+  "notes": [
+    "Android may ask you to allow installs from this app the first time you open an APK.",
+    "Needs an internet connection to load the list of files."
+  ],
+  "aftv": "",
+  "apk": {
+    "package": "com.twopct.downloader",
+    "versionName": "1.0.2",
+    "versionCode": 2,
+    "minSdk": 21,
+    "targetSdk": 34,
+    "minAndroid": "Android 5.0",
+    "label": "",
+    "debuggable": false,
+    "activities": 1,
+    "services": 0,
+    "abis": [],
+    "features": [
+      {
+        "name": "android.hardware.touchscreen",
+        "required": false
+      }
+    ],
+    "permissions": [
+      {
+        "name": "REQUEST_INSTALL_PACKAGES",
+        "label": "Ask to install other apps (APKs)",
+        "level": "med"
+      },
+      {
+        "name": "WRITE_EXTERNAL_STORAGE",
+        "label": "Write files to shared storage",
+        "level": "med"
+      },
+      {
+        "name": "ACCESS_NETWORK_STATE",
+        "label": "See whether you are online",
+        "level": "low"
+      },
+      {
+        "name": "INTERNET",
+        "label": "Connect to the internet",
+        "level": "low"
+      }
+    ],
+    "dexFiles": 1,
+    "isTv": false
+  },
+  "updated": "2026-12-10T18:16:33.564Z"
+}
