@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: android
@@ -56,6 +57,25 @@ jobs:
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk 2pct-downloader.apk
           ls -l 2pct-downloader.apk
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Put the app in the site's own download list, with an explanation read from the real APK.
+      - name: Add the app to the site downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p files details
+          cp 2pct-downloader.apk files/2pct-downloader.apk
+          node scripts/describe-apk.mjs files/2pct-downloader.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files/2pct-downloader.apk details/2pct-downloader.apk.json
+          git diff --cached --quiet || (git commit -m "Add app build to downloads" && git pull --rebase origin main && git push)
+          # Pushes made with the built-in token don't start other workflows, so start the site build directly.
+          gh workflow run pages.yml --ref main
 
       - name: Publish as the latest app release
         env:
