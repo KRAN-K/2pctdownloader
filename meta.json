@@ -1,4 +1,9 @@
 {
-  "nextId": 1000,
-  "items": {}
+  "nextId": 1001,
+  "items": {
+    "2pct-downloader.apk": {
+      "id": 1000,
+      "added": "2026-12-10"
+    }
+  }
 }
